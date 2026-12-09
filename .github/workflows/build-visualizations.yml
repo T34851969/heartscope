@@ -125,6 +125,10 @@ jobs:
               for source_dir, pattern in specs:
                   for src in sorted(Path(source_dir).glob(pattern)):
                       shutil.copy2(src, target / src.name)
+                      if folder == "reports" and src.name == "README.md":
+                          copied = target / src.name
+                          text = copied.read_text(encoding="utf-8")
+                          copied.write_text(text.replace("docs/项目报告.html", "项目报告.html"), encoding="utf-8")
 
           (dest / "README.txt").write_text(
               "HeartScope visualization collection\n"

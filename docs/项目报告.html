@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HeartScope 项目报告</title><style>body{font-family:"Microsoft YaHei",sans-serif;color:#203b4e;background:#eef3f6;margin:0;line-height:1.85}main{max-width:1000px;margin:40px auto;padding:56px 66px;background:white;box-shadow:0 10px 45px #19374b0c}h1{font-size:32px;color:#102f43;line-height:1.5;border-bottom:4px solid #087f8c;padding-bottom:24px}h2{margin-top:42px;color:#087f8c}h3{color:#284457}table{border-collapse:collapse;width:100%;font-size:13px;margin:20px 0;display:block;overflow:auto}th{background:#e9f2f4}th,td{padding:9px 12px;border:1px solid #dce7ed;text-align:left}img{max-width:100%;display:block;margin:22px auto}a{color:#087f8c}code{background:#eef3f6;padding:2px 5px;overflow-wrap:anywhere}p,li{overflow-wrap:anywhere}@media print{body{background:white}main{margin:0;padding:0;box-shadow:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}}</style></head><body><main><h1>HeartScope：心血管疾病风险分析与预测可视化系统</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HeartScope 项目报告</title><style>body{font-family:"Microsoft YaHei",sans-serif;color:#203b4e;background:#eef3f6;margin:0;line-height:1.85}main{max-width:1000px;margin:40px auto;padding:56px 66px;background:white;box-shadow:0 10px 45px #19374b0c}h1{font-size:32px;color:#102f43;line-height:1.5;border-bottom:4px solid #087f8c;padding-bottom:24px}h2{margin-top:42px;color:#087f8c}h3{color:#284457}table{border-collapse:collapse;width:100%;font-size:13px;margin:20px 0;display:block;overflow:auto}th{background:#e9f2f4}th,td{padding:9px 12px;border:1px solid #dce7ed;text-align:left}img{max-width:100%;display:block;margin:22px auto}a{color:#087f8c}table.ref-links{display:table;table-layout:fixed}table.ref-links th:nth-child(1){width:28%}table.ref-links th:nth-child(2){width:14%}table.ref-links th:nth-child(3){width:58%}table.ref-links th,table.ref-links td{vertical-align:top;overflow-wrap:anywhere}table.ref-links a{white-space:nowrap}code{background:#eef3f6;padding:2px 5px;overflow-wrap:anywhere}p,li{overflow-wrap:anywhere}@media print{body{background:white}main{margin:0;padding:0;box-shadow:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}}</style></head><body><main><h1>HeartScope：心血管疾病风险分析与预测可视化系统</h1>
 <p>《数据可视化技术》课程项目报告 · 2026 年 11 月</p>
 <h2>摘要</h2>
 <p>本项目选择医疗健康数据分析与应用方向，面向课程学习者构建可解释、可复现的心脏病诊断状态分析系统。使用 UCI Heart Disease 的 Cleveland 子集，包含 303 条记录、13 个预测特征。项目完成需求分析、产品设计、真实数据获取、清洗与编码、分类模型比较、20 张交互图表以及单条和批量预测实验。</p>
@@ -891,10 +891,10 @@ key_file = &quot;C:/private/school-api-key.txt&quot;
 </ul>
 <p>诊断脚本不打印密钥、密钥文件路径或模型回复正文；无自动重试。程序入口为 <code>src/ai_page.py</code>，请求实现为 <code>src/ai.py</code>，本机密钥读取为 <code>src/credentials.py</code>。</p>
 <h2>附录 E 参考资料与术语</h2>
-<h3>五、参考资料链接及其用途</h3>
+<h3>五、参考资料链接及其用途</h3><p>为避免长地址破坏表格排版，下表中的链接以“打开链接”显示，鼠标悬停可查看完整地址。</p>
 <h4>5.1 课程 PDF 提供的资料</h4>
 <p>下表链接均来自课程作业 PDF。PDF 提供的是<strong>选题与呈现方向的参考资料</strong>，本项目没有使用其中的天池数据或案例代码，实际数据来源见 5.2 节。</p>
-<table>
+<table class="ref-links">
 <thead>
 <tr>
 <th>资料</th>
@@ -905,42 +905,42 @@ key_file = &quot;C:/private/school-api-key.txt&quot;
 <tbody>
 <tr>
 <td>心血管疾病预测数据集（天池）</td>
-<td>https://tianchi.aliyun.com/dataset/212054</td>
+<td><a href="https://tianchi.aliyun.com/dataset/212054" title="https://tianchi.aliyun.com/dataset/212054" target="_blank" rel="noopener">打开链接</a></td>
 <td>PDF 中「医疗健康数据分析与应用」方向的参考数据集，用于理解选题方向</td>
 </tr>
 <tr>
 <td>中文医疗信息处理评测基准（天池）</td>
-<td>https://tianchi.aliyun.com/dataset/95414</td>
+<td><a href="https://tianchi.aliyun.com/dataset/95414" title="https://tianchi.aliyun.com/dataset/95414" target="_blank" rel="noopener">打开链接</a></td>
 <td>同方向的另一份参考数据集，未用于本项目</td>
 </tr>
 <tr>
 <td>医疗健康数据分析与应用作品案例</td>
-<td>https://blog.csdn.net/jjiy051211/article/details/162848857?spm=1001.2014.3001.5501</td>
+<td><a href="https://blog.csdn.net/jjiy051211/article/details/162848857?spm=1001.2014.3001.5501" title="https://blog.csdn.net/jjiy051211/article/details/162848857?spm=1001.2014.3001.5501" target="_blank" rel="noopener">打开链接</a></td>
 <td>了解同类选题的系统设计与报告呈现方式，未复制其代码或结论</td>
 </tr>
 <tr>
 <td>金融智能问数平台作品案例</td>
-<td>https://mp.weixin.qq.com/s?__biz=MzYzMjUzNTg5Mg==&amp;mid=2247483677&amp;idx=1&amp;sn=81ffb4b8fea97acdbacecf3d16336606&amp;scene=21&amp;poc_token=HCq-8mqjOOIPGrdAemlNzp_l6afrJiZHeCfws1IF</td>
+<td><a href="https://mp.weixin.qq.com/s?__biz=MzYzMjUzNTg5Mg==&amp;mid=2247483677&amp;idx=1&amp;sn=81ffb4b8fea97acdbacecf3d16336606&amp;scene=21&amp;poc_token=HCq-8mqjOOIPGrdAemlNzp_l6afrJiZHeCfws1IF" title="https://mp.weixin.qq.com/s?__biz=MzYzMjUzNTg5Mg==&amp;mid=2247483677&amp;idx=1&amp;sn=81ffb4b8fea97acdbacecf3d16336606&amp;scene=21&amp;poc_token=HCq-8mqjOOIPGrdAemlNzp_l6afrJiZHeCfws1IF" target="_blank" rel="noopener">打开链接</a></td>
 <td>其他方向的报告写作与呈现参考</td>
 </tr>
 <tr>
 <td>智能交通数据分析平台作品案例</td>
-<td>https://mp.weixin.qq.com/s?__biz=MzY0MDUxMzQ2NQ==&amp;mid=2247483784&amp;idx=1&amp;sn=33c3731febb97076b2e65477a6e570f2&amp;scene=21&amp;poc_token=HES-8mqjS-3Xka07CMrEu1M0hitjT5zImksZIxwL</td>
+<td><a href="https://mp.weixin.qq.com/s?__biz=MzY0MDUxMzQ2NQ==&amp;mid=2247483784&amp;idx=1&amp;sn=33c3731febb97076b2e65477a6e570f2&amp;scene=21&amp;poc_token=HES-8mqjS-3Xka07CMrEu1M0hitjT5zImksZIxwL" title="https://mp.weixin.qq.com/s?__biz=MzY0MDUxMzQ2NQ==&amp;mid=2247483784&amp;idx=1&amp;sn=33c3731febb97076b2e65477a6e570f2&amp;scene=21&amp;poc_token=HES-8mqjS-3Xka07CMrEu1M0hitjT5zImksZIxwL" target="_blank" rel="noopener">打开链接</a></td>
 <td>同上</td>
 </tr>
 <tr>
 <td>人行道损伤 AI 检测系统作品案例</td>
-<td>https://mp.weixin.qq.com/s?__biz=MzYzNjQxMzA5OQ==&amp;mid=2247483863&amp;idx=1&amp;sn=7900fcacc6cbaf95ee0b065e3d6ec036&amp;scene=21&amp;poc_token=HFW-8mqj5PRM0-t6XYYB-trD8sAAim1HaCR8aQDf</td>
+<td><a href="https://mp.weixin.qq.com/s?__biz=MzYzNjQxMzA5OQ==&amp;mid=2247483863&amp;idx=1&amp;sn=7900fcacc6cbaf95ee0b065e3d6ec036&amp;scene=21&amp;poc_token=HFW-8mqj5PRM0-t6XYYB-trD8sAAim1HaCR8aQDf" title="https://mp.weixin.qq.com/s?__biz=MzYzNjQxMzA5OQ==&amp;mid=2247483863&amp;idx=1&amp;sn=7900fcacc6cbaf95ee0b065e3d6ec036&amp;scene=21&amp;poc_token=HFW-8mqj5PRM0-t6XYYB-trD8sAAim1HaCR8aQDf" target="_blank" rel="noopener">打开链接</a></td>
 <td>同上</td>
 </tr>
 <tr>
 <td>智能制造质量预测与设备健康管理系统作品案例</td>
-<td>https://mp.weixin.qq.com/s?__biz=MzYzNTQ0NzY5Nw==&amp;mid=2247483783&amp;idx=1&amp;sn=88d63df23e00a15662a998e7e3a77f64&amp;scene=21&amp;poc_token=HHy-8mqjaYG3_icaQveebIGzIt0hlD1g9B2QjWn7</td>
+<td><a href="https://mp.weixin.qq.com/s?__biz=MzYzNTQ0NzY5Nw==&amp;mid=2247483783&amp;idx=1&amp;sn=88d63df23e00a15662a998e7e3a77f64&amp;scene=21&amp;poc_token=HHy-8mqjaYG3_icaQveebIGzIt0hlD1g9B2QjWn7" title="https://mp.weixin.qq.com/s?__biz=MzYzNTQ0NzY5Nw==&amp;mid=2247483783&amp;idx=1&amp;sn=88d63df23e00a15662a998e7e3a77f64&amp;scene=21&amp;poc_token=HHy-8mqjaYG3_icaQveebIGzIt0hlD1g9B2QjWn7" target="_blank" rel="noopener">打开链接</a></td>
 <td>同上</td>
 </tr>
 <tr>
 <td>数据驱动·智能预警作品案例</td>
-<td>https://mp.weixin.qq.com/s?__biz=MzYzODMwNTg1Nw==&amp;mid=2247483981&amp;idx=1&amp;sn=fcd04decfa7ea3984c98c22ab46cdf6a&amp;scene=21&amp;poc_token=HJi-8mqjYfKOav24xTY0Cbkh5U4f8sypi9uH6J6h</td>
+<td><a href="https://mp.weixin.qq.com/s?__biz=MzYzODMwNTg1Nw==&amp;mid=2247483981&amp;idx=1&amp;sn=fcd04decfa7ea3984c98c22ab46cdf6a&amp;scene=21&amp;poc_token=HJi-8mqjYfKOav24xTY0Cbkh5U4f8sypi9uH6J6h" title="https://mp.weixin.qq.com/s?__biz=MzYzODMwNTg1Nw==&amp;mid=2247483981&amp;idx=1&amp;sn=fcd04decfa7ea3984c98c22ab46cdf6a&amp;scene=21&amp;poc_token=HJi-8mqjYfKOav24xTY0Cbkh5U4f8sypi9uH6J6h" target="_blank" rel="noopener">打开链接</a></td>
 <td>同上</td>
 </tr>
 </tbody>
@@ -949,7 +949,7 @@ key_file = &quot;C:/private/school-api-key.txt&quot;
 <p>微信文章链接可能需要用微信内置浏览器打开，链接中的访问令牌也可能随时间失效；它们只作为写作参考，不影响项目本身运行。PDF 还为电商、制造、交通、计算机视觉、教育、旅游等方向列出了数据集链接，本项目未选用，此处不一一列举。</p>
 </blockquote>
 <h4>5.2 项目实际使用的资料</h4>
-<table>
+<table class="ref-links">
 <thead>
 <tr>
 <th>资料</th>
@@ -960,37 +960,37 @@ key_file = &quot;C:/private/school-api-key.txt&quot;
 <tbody>
 <tr>
 <td>UCI Heart Disease 数据集页面</td>
-<td>https://archive.ics.uci.edu/dataset/45/heart+disease</td>
+<td><a href="https://archive.ics.uci.edu/dataset/45/heart+disease" title="https://archive.ics.uci.edu/dataset/45/heart+disease" target="_blank" rel="noopener">打开链接</a></td>
 <td>实际数据来源，说明数据集背景、字段与许可</td>
 </tr>
 <tr>
 <td>数据集 DOI</td>
-<td>https://doi.org/10.24432/C52P4X</td>
+<td><a href="https://doi.org/10.24432/C52P4X" title="https://doi.org/10.24432/C52P4X" target="_blank" rel="noopener">打开链接</a></td>
 <td>报告与来源说明中的标准学术引用</td>
 </tr>
 <tr>
 <td>官方原始压缩包</td>
-<td>https://archive.ics.uci.edu/static/public/45/heart+disease.zip</td>
+<td><a href="https://archive.ics.uci.edu/static/public/45/heart+disease.zip" title="https://archive.ics.uci.edu/static/public/45/heart+disease.zip" target="_blank" rel="noopener">打开链接</a></td>
 <td>获取原始文件；项目已随附该压缩包，可离线复用</td>
 </tr>
 <tr>
 <td>CC BY 4.0 许可</td>
-<td>https://creativecommons.org/licenses/by/4.0/</td>
+<td><a href="https://creativecommons.org/licenses/by/4.0/" title="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">打开链接</a></td>
 <td>数据使用与署名依据</td>
 </tr>
 <tr>
 <td>scikit-learn 文档</td>
-<td>https://scikit-learn.org/stable/</td>
+<td><a href="https://scikit-learn.org/stable/" title="https://scikit-learn.org/stable/" target="_blank" rel="noopener">打开链接</a></td>
 <td>模型流程、交叉验证与评价指标的方法依据</td>
 </tr>
 <tr>
 <td>Streamlit 文档</td>
-<td>https://docs.streamlit.io/</td>
+<td><a href="https://docs.streamlit.io/" title="https://docs.streamlit.io/" target="_blank" rel="noopener">打开链接</a></td>
 <td>可视化系统界面实现参考</td>
 </tr>
 <tr>
 <td>Plotly Python 文档</td>
-<td>https://plotly.com/python/</td>
+<td><a href="https://plotly.com/python/" title="https://plotly.com/python/" target="_blank" rel="noopener">打开链接</a></td>
 <td>交互图表实现参考</td>
 </tr>
 </tbody>
