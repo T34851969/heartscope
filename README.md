@@ -80,17 +80,13 @@ output/                       最终 PPT 与提交压缩包
 2. 模型评估使用固定测试集，侧栏筛选不改变评价样本；调整阈值只影响当前展示，不重训模型。
 3. 预测实验支持单条记录及 CSV 批量预测。CSV 需包含 13 个特征，ca、thal 可留空，类别使用原始 UCI 编码。
 4. 图表右上角工具栏可下载 PNG，悬停显示数据，图例可开关系列。
-5. 可选“AI 分析助手”默认接入学校模型，支持 DeepSeek-V4-Pro、GLM-5.1、Qwen3-32B。学校接口需要校园网/VPN 与密钥；公网 DeepSeek 入口可单独配置。本地分析与预测无需外部 API。
+5. 可选“AI 分析助手”按 DeepSeek 官方 API 配置，用于解释指标与准备答辩。本地分析与预测在离线环境完成。
 
 ## 可选 AI 分析助手配置
 
-学校模型的三种接口分别为：DeepSeek-V4-Pro 与 GLM-5.1 使用 `https://apiai.sztu.edu.cn/v1/chat/completions`，Qwen3-32B 使用 `https://apiai.sztu.edu.cn/v1/models/qwen3-32b`；统一以 `Authorization: Bearer <API Key>` 调用，读取 `choices[0].message.content`。学校服务连接超时 60 秒、读取超时 600 秒，无自动重试。页面需要校园网/VPN。
+助手按 DeepSeek 官方 API 规范调用，接口地址默认 `https://api.deepseek.com`，模型名称按账户可用情况填写。在页面输入 DeepSeek API Key，或启动前设置 `DEEPSEEK_API_KEY`；页面输入优先于环境变量。切换服务、地址或模型会清空对话。
 
-在其他电脑任选一种方式提供学校密钥：页面密码框临时输入；启动前设置 `SCHOOL_API_KEY_FILE` 指向仅含一行密钥的本地文本文件（支持纯密钥或 `API key：密钥`，以及 UTF-8、UTF-16、GB18030 编码）；设置 `SCHOOL_API_KEY`；或在 `.streamlit/secrets.toml` 中配置 `key_file`。优先级为页面输入 > `SCHOOL_API_KEY` > `SCHOOL_API_KEY_FILE` > secrets.toml。提交包不含密钥或本机路径。
-
-公网服务需单独配置密钥或 `DEEPSEEK_API_KEY`，不会使用学校密钥；切换服务或模型会清空对话。发送内容只含项目汇总证据、当前问题和最近 4 轮对话，不包含原始病例、批量预测 CSV 或个人表单。AI 回答为辅助解释，实际数值以本地计算为准。
-
-2026-11-25 已尝试真实学校接口，但域名解析失败，请求未到达鉴权阶段；密钥有效性、额度与真实回答质量仍待校园网/VPN 环境复测。接口路由、参数、错误处理与会话隔离已通过模拟响应测试。网络连通后可用页面“测试连接”，或运行 `scripts/check_school_api.py`（加 `--request` 会发送一条短请求），诊断脚本不打印密钥或回复正文。
+请求内容为项目汇总证据、当前问题和最近 4 轮对话，原始病例、批量预测 CSV 与表单数据留在本地。密钥保存在页面会话或进程环境中，提交包不包含密钥文件。AI 回答为辅助解释，数值以本地计算结果为准。真实调用效果由账户余额、模型权限和服务状态决定。接口参数与计费以 https://api-docs.deepseek.com/ 为准。
 
 ## 数据来源与署名
 
