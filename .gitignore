@@ -10,3 +10,6 @@ dist/
 !.env.example
 .streamlit/secrets.toml
 .workbuddy/
+HeartScope_完整提交包.zip
+.cache/
+.slidep/

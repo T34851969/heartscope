@@ -16,7 +16,7 @@
 ## 最快查看
 
 - 作品报告：`docs/项目报告.html`，双击打开即可。
-- 汇报 PPT：`output/HeartScope_项目汇报.pptx`。
+- 汇报 PPT：`docs/HeartScope_项目汇报.pptx`。
 - 系统运行：当前电脑双击 `start.bat`，浏览器访问 http://localhost:8501 。
 - 每次源码构建的可下载产物：GitHub Actions 发布的 Release，版本号形如 `v1.0.<构建序号>`。
 
@@ -59,6 +59,7 @@ python scripts/check_app.py
 app.py                        Streamlit 系统入口
 README.md                     快速说明与运行指南
 docs/项目报告.html            完整报告（自包含单文件）
+docs/HeartScope_项目汇报.pptx 汇报 PPT（16 页，线性叙述）
 src/                          Python 模块：数据、图表、AI、页面与凭证
 scripts/                      数据、训练、检查与打包脚本
 tests/                        数据、模型、图表与输入测试
@@ -68,11 +69,10 @@ data/source_manifest.json     来源、许可、时间及 SHA-256
 data/prediction_template.csv   批量预测样例
 models/selected_model.joblib   最终训练管线
 reports/                      指标、预测明细、验证记录与提交清单
-output/                       最终 PPT 与提交压缩包
 .github/workflows/            构建与发布工作流
 ```
 
-报告插图已内嵌在 HTML 中，不再依赖外部图片文件。训练与构建过程中生成的图表仅作为构建产物发布。PPT 可直接编辑、演示；重建 PPT 的脚本需要 Codex 提供的 `@oai/artifact-tool` 及演示文稿技能环境，普通电脑运行系统、训练和查看报告不需要此工具。
+报告插图已内嵌在 HTML 中，不再依赖外部图片文件。训练与构建过程中生成的图表仅作为构建产物发布。PPT 位于 `docs/` 目录，可直接编辑和演示。
 
 ## 交互说明
 

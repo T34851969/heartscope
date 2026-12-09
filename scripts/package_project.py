@@ -17,7 +17,6 @@ def main():
         files.extend(p for p in (ROOT/folder).rglob("*") if safe_to_package(p))
     files.extend(ROOT/name for name in ["app.py","README.md","requirements.txt","requirements-lock.txt","start.bat","setup.bat",".gitignore"])
     files.extend(ROOT.glob("*.pdf"))
-    files.append(ROOT/"output/HeartScope_项目汇报.pptx")
     for p in files:
         if not p.exists():raise FileNotFoundError(p)
     manifest={"created_at":datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(),
@@ -25,7 +24,7 @@ def main():
     mp=ROOT/"reports/submission_manifest.json"
     mp.write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
     files.append(mp)
-    destination=ROOT/"output/HeartScope_完整提交包.zip"
+    destination=ROOT/"HeartScope_完整提交包.zip"
     with zipfile.ZipFile(destination,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=8) as z:
         for p in sorted(files):z.write(p,"HeartScope/"+p.relative_to(ROOT).as_posix())
     with zipfile.ZipFile(destination) as z:
