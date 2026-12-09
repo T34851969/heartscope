@@ -173,6 +173,5 @@ else:
     st.dataframe(pd.DataFrame(CATALOG,columns=["编号","图表","形式","页面"]),hide_index=True,width="stretch")
     st.markdown("#### 字段编码")
     st.dataframe(pd.DataFrame([{"字段":c,"含义":LABELS[c],"编码说明":"；".join(f"{k}={v}" for k,v in CHOICES[c].items()) if c in CHOICES else "连续数值"} for c in FEATURES]),hide_index=True,width="stretch")
-    for filename in ["项目报告.md","数据来源说明.md"]:
-        path=ROOT/"docs"/filename
-        if path.exists():st.download_button(f"下载{filename}",path.read_bytes(),filename,"text/markdown")
+    path=ROOT/"docs"/"项目报告.html"
+    if path.exists():st.download_button("下载项目报告（自包含 HTML）",path.read_bytes(),"项目报告.html","text/html")

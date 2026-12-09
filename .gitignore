@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .playwright-cli/
 tmp/
+dist/
 *.log
 .env
 .env.*

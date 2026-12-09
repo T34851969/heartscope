@@ -1,16 +1,27 @@
-# ============================================================
-# HeartScope visualization CI
-# Workflow file : .github/workflows/visualizations.yml
-# Artifact name : heartscope-visualizations
-# Triggers      : push / pull_request
-# ============================================================
+# Build only when source-related files change.
+# Artifact: heartscope-visualizations
 name: Build Visualizations
 
 on:
   push:
+    paths:
+      - 'app.py'
+      - 'src/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'requirements.txt'
+      - 'requirements-lock.txt'
+      - '.github/workflows/build-visualizations.yml'
   pull_request:
+    paths:
+      - 'app.py'
+      - 'src/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'requirements.txt'
+      - 'requirements-lock.txt'
+      - '.github/workflows/build-visualizations.yml'
 
-# Least privilege: read-only access to repository contents.
 permissions:
   contents: read
 
@@ -20,7 +31,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build and publish visualization collection
+    name: Build and collect visualizations
     runs-on: ubuntu-latest
 
     steps:
@@ -50,7 +61,7 @@ jobs:
       - name: 06 Train model and compute evaluation results
         run: python scripts/train.py
 
-      - name: 07 Build report, HTML pages and static figures
+      - name: 07 Build figures and data products
         run: python scripts/build_report.py
 
       - name: 08 Export 20 interactive Plotly charts to HTML
@@ -76,7 +87,7 @@ jobs:
               **exploration(display_data(df)),
               **evaluation(result, predictions, importance, result["selected_model"]),
           }
-          out = Path("reports/interactive")
+          out = Path("dist/interactive")
           out.mkdir(parents=True, exist_ok=True)
           for chart_id, fig in charts.items():
               fig.write_html(out / f"chart_{chart_id:02d}.html", include_plotlyjs="cdn")
@@ -103,10 +114,9 @@ jobs:
               shutil.rmtree(dest)
 
           groups = {
-              "figures": [("reports/figures", "*.png")],
-              "interactive": [("reports/interactive", "*.html")],
-              "screenshots": [("reports/screenshots", "*.png")],
-              "reports": [("docs", "*.html"), ("docs", "*.md")],
+              "figures": [("dist/figures", "*.png")],
+              "interactive": [("dist/interactive", "*.html")],
+              "reports": [("docs", "*.html"), (".", "README.md")],
               "data": [("reports", "*.csv"), ("reports", "*.json"), ("reports", "*.txt")],
           }
           for folder, specs in groups.items():
@@ -121,8 +131,7 @@ jobs:
               "===================================\n"
               "figures/      - 8 static analysis figures (PNG)\n"
               "interactive/  - 20 interactive Plotly charts (HTML, Plotly.js from CDN)\n"
-              "screenshots/  - captured UI screenshots (PNG)\n"
-              "reports/      - generated HTML and Markdown reports\n"
+              "reports/      - README.md and self-contained HTML project report\n"
               "data/         - metrics, predictions and validation log\n"
               "manifest.json - file index with SHA-256 checksums\n",
               encoding="utf-8",
@@ -170,7 +179,7 @@ jobs:
           python -m pip freeze | sort
           echo "::endgroup::"
           echo "::group::Generated files"
-          find reports docs dist -type f -printf '%p (%s bytes)\n' 2>/dev/null | sort || true
+          find reports dist -type f -printf '%p (%s bytes)\n' 2>/dev/null | sort || true
           echo "::endgroup::"
           echo "::group::Validation log"
           if [ -f reports/validation.txt ]; then cat reports/validation.txt; else echo "(no validation.txt)"; fi

@@ -51,7 +51,7 @@ def bootstrap_auc(y, prob):
     return np.quantile(values, [0.025, 0.975]).tolist()
 
 def main():
-    for name in ("data/processed", "models", "reports/figures"):
+    for name in ("data/processed", "models", "dist/figures"):
         (ROOT / name).mkdir(parents=True, exist_ok=True)
     df, quality = prepare_data()
     df.to_csv(ROOT / "data/processed/heart_clean.csv", index=False)

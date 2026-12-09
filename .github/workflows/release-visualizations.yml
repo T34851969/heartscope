@@ -1,0 +1,69 @@
+# Publish a versioned release after a successful build on main.
+name: Release Visualizations
+
+on:
+  workflow_run:
+    workflows: ["Build Visualizations"]
+    types: [completed]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    name: Publish versioned release
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 01 Resolve release version
+        id: version
+        run: |
+          echo "tag=v1.0.${{ github.event.workflow_run.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "commit=${{ github.event.workflow_run.head_sha }}" >> "$GITHUB_OUTPUT"
+
+      - name: 02 Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: heartscope-visualizations
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: visualizations
+
+      - name: 03 Package artifact for release
+        run: |
+          zip -q -r "heartscope-visualizations-${{ steps.version.outputs.tag }}.zip" visualizations
+
+      - name: 04 Write release notes
+        run: |
+          cat > release-notes.md <<'EOF'
+          ## HeartScope 可视化构建 ${{ steps.version.outputs.tag }}
+
+          该版本对应当前源码的一次成功构建，可用于区分不同代际的构建产物。
+
+          - 版本号：${{ steps.version.outputs.tag }}
+          - 源码提交：${{ steps.version.outputs.commit }}
+          - 构建运行：#${{ github.event.workflow_run.run_number }}
+          - 构建时间：${{ github.event.workflow_run.created_at }}
+          - 触发分支：main
+          - 下载文件：`heartscope-visualizations-${{ steps.version.outputs.tag }}.zip`
+          - 产物内容：`figures/` 静态分析图、`interactive/` 20 张交互图表、`reports/` README 与自包含 HTML 报告、`data/` 指标与验证记录、`manifest.json` 文件校验清单。
+          EOF
+
+      - name: 05 Publish release with attached artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.version.outputs.tag }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; skipping."
+            exit 0
+          fi
+          gh release create "$TAG" \
+            --title "HeartScope 可视化构建 $TAG" \
+            --notes-file release-notes.md \
+            "heartscope-visualizations-${TAG}.zip"

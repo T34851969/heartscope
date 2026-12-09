@@ -64,7 +64,7 @@ text(s,'303',76,195,400,100,78,C.teal,true);text(s,'条 Cleveland 历史记录',
 text(s,'13',740,195,400,100,78,C.teal,true);text(s,'个原始预测特征',746,309,450,50,28);
 body(s,['UCI Heart Disease，官方 processed.cleveland.data','num = 0 为阴性，num > 0 合并为阳性','阳性 139 条，阴性 164 条，无随访时间字段'],80,408,1120,68);
 footer(s,'CC BY 4.0；Janosi、Steinbrunn、Pfisterer、Detrano；DOI: 10.24432/C52P4X');
-notes(s,'数据直接从 UCI 官方 ZIP 下载，不采用合成数据。只使用 Cleveland 子集，没有混入其他三个中心。数据页面许可已核对，详见 docs/数据来源说明.md。');
+notes(s,'数据直接从 UCI 官方 ZIP 下载，不采用合成数据。只使用 Cleveland 子集，没有混入其他三个中心。数据页面许可已核对，详见 docs/项目报告.html 附录 A。');
 
 s=slide('数据清洗与特征处理','缺失值保留到拆分之后，预处理只在训练数据上拟合');
 table(s,[['处理环节','具体规则'],['质量检查','303 条，无完全重复行，6 个缺失单元格'],['缺失处理','ca 缺失 4 条，thal 缺失 2 条，训练折内众数填补'],['连续特征','年龄、血压、胆固醇、心率、ST 压低标准化'],['类别特征','按 UCI 字段定义进行独热编码'],['防止泄漏','num、target、记录号和中文展示字段不进入模型']],{columnWidths:[260,880],height:390});
@@ -104,7 +104,10 @@ footer(s,'显影血管数、胸痛类型、铊负荷试验贡献较多；重要�
 notes(s,'重要性是事后解释，没有用于模型选择或删减特征。全部 13 个特征和置换标准差见 reports/feature_importance.csv 及系统。部分特征需专门检查，因此不适用于大众自行填表诊断。');
 
 s=slide('交互系统与 20 张图表','样本总览 4 张，关联探索 8 张，模型评估 8 张');
-const screenshot=await fs.readFile(path.join(root,'reports/screenshots/overview.png'));
+const reportHtml=await fs.readFile(path.join(root,'docs/项目报告.html'),'utf8');
+const embedded=reportHtml.match(/<img alt="系统总览" src="data:image\/png;base64,([^"]+)"/);
+if(!embedded)throw new Error('项目报告中未找到内嵌的系统总览截图');
+const screenshot=Buffer.from(embedded[1],'base64');
 s.images.add({blob:screenshot,contentType:'image/png',alt:'HeartScope 实际运行截图',fit:'contain',position:{left:65,top:185,width:760,height:470}});
 text(s,'年龄与性别筛选\n\n悬停、缩放和 PNG 导出\n\n样本与指标 CSV 下载\n\n固定测试集口径',855,225,350,380,27);
 notes(s,'截图来自本项目实际运行的 Streamlit 系统。图表由 Plotly 构建，统计卡片不计入 20 张图表。模型评价不受侧栏人群筛选影响。现场可演示筛选后图表联动。');
