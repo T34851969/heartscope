@@ -1,0 +1,180 @@
+# ============================================================
+# HeartScope visualization CI
+# Workflow file : .github/workflows/visualizations.yml
+# Artifact name : heartscope-visualizations
+# Triggers      : push / pull_request
+# ============================================================
+name: Build Visualizations
+
+on:
+  push:
+  pull_request:
+
+# Least privilege: read-only access to repository contents.
+permissions:
+  contents: read
+
+concurrency:
+  group: visualizations-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and publish visualization collection
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 01 Check out repository
+        uses: actions/checkout@v4
+
+      - name: 02 Set up Python 3.12 with pip cache
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+
+      - name: 03 Install Noto CJK fonts for Chinese chart labels
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+
+      - name: 04 Install locked Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-lock.txt
+
+      - name: 05 Prepare UCI source data (reuse bundled archive)
+        run: python scripts/download_data.py
+
+      - name: 06 Train model and compute evaluation results
+        run: python scripts/train.py
+
+      - name: 07 Build report, HTML pages and static figures
+        run: python scripts/build_report.py
+
+      - name: 08 Export 20 interactive Plotly charts to HTML
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          import pandas as pd
+
+          sys.path.insert(0, ".")
+          from src.charts import evaluation, exploration, overview
+          from src.data import display_data, prepare_data
+
+          df, _ = prepare_data()
+          result = json.loads(Path("reports/results.json").read_text(encoding="utf-8"))
+          predictions = pd.read_csv("reports/test_predictions.csv")
+          importance = pd.read_csv("reports/feature_importance.csv")
+
+          charts = {
+              **overview(display_data(df)),
+              **exploration(display_data(df)),
+              **evaluation(result, predictions, importance, result["selected_model"]),
+          }
+          out = Path("reports/interactive")
+          out.mkdir(parents=True, exist_ok=True)
+          for chart_id, fig in charts.items():
+              fig.write_html(out / f"chart_{chart_id:02d}.html", include_plotlyjs="cdn")
+          print(f"Exported {len(charts)} interactive charts to {out}")
+          PY
+
+      - name: 09 Run regression tests (data, model, 20 charts, API contracts)
+        run: python -m pytest tests -q
+
+      - name: 10 Smoke-test all six Streamlit pages
+        run: python scripts/check_app.py
+
+      - name: 11 Collect visualization results into dist/visualizations
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import shutil
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          dest = Path("dist/visualizations")
+          if dest.exists():
+              shutil.rmtree(dest)
+
+          groups = {
+              "figures": [("reports/figures", "*.png")],
+              "interactive": [("reports/interactive", "*.html")],
+              "screenshots": [("reports/screenshots", "*.png")],
+              "reports": [("docs", "*.html"), ("docs", "*.md")],
+              "data": [("reports", "*.csv"), ("reports", "*.json"), ("reports", "*.txt")],
+          }
+          for folder, specs in groups.items():
+              target = dest / folder
+              target.mkdir(parents=True, exist_ok=True)
+              for source_dir, pattern in specs:
+                  for src in sorted(Path(source_dir).glob(pattern)):
+                      shutil.copy2(src, target / src.name)
+
+          (dest / "README.txt").write_text(
+              "HeartScope visualization collection\n"
+              "===================================\n"
+              "figures/      - 8 static analysis figures (PNG)\n"
+              "interactive/  - 20 interactive Plotly charts (HTML, Plotly.js from CDN)\n"
+              "screenshots/  - captured UI screenshots (PNG)\n"
+              "reports/      - generated HTML and Markdown reports\n"
+              "data/         - metrics, predictions and validation log\n"
+              "manifest.json - file index with SHA-256 checksums\n",
+              encoding="utf-8",
+          )
+
+          files = []
+          for path in sorted(dest.rglob("*")):
+              if path.is_file():
+                  files.append({
+                      "path": path.relative_to(dest).as_posix(),
+                      "bytes": path.stat().st_size,
+                      "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                  })
+
+          manifest = {
+              "project": "HeartScope",
+              "commit": "${{ github.sha }}",
+              "run_number": "${{ github.run_number }}",
+              "generated_at": datetime.now(timezone.utc).isoformat(),
+              "file_count": len(files),
+              "files": files,
+          }
+          (dest / "manifest.json").write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+          )
+          print(f"Collected {len(files)} files into {dest}:")
+          for item in files:
+              print(f"  - {item['path']} ({item['bytes']} bytes)")
+          PY
+
+      - name: 12 Upload visualization collection as downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: heartscope-visualizations
+          path: dist/visualizations/
+          retention-days: 14
+          if-no-files-found: error
+          overwrite: true
+
+      - name: 13 Print failure diagnostics
+        if: failure()
+        run: |
+          echo "::group::Python environment"
+          python --version
+          python -m pip freeze | sort
+          echo "::endgroup::"
+          echo "::group::Generated files"
+          find reports docs dist -type f -printf '%p (%s bytes)\n' 2>/dev/null | sort || true
+          echo "::endgroup::"
+          echo "::group::Validation log"
+          if [ -f reports/validation.txt ]; then cat reports/validation.txt; else echo "(no validation.txt)"; fi
+          echo "::endgroup::"
+          echo "::group::Working tree"
+          git status --short
+          echo "::endgroup::"
