@@ -1,0 +1,253 @@
+{
+  "created_at": "2026-11-25T14:23:01.480759+08:00",
+  "files": {
+    ".gitignore": {
+      "bytes": 113,
+      "sha256": "e14f8b0889bbd5fd166ec6094d37b73cea330c55aef1959365318808f0bb4248"
+    },
+    ".streamlit/config.toml": {
+      "bytes": 217,
+      "sha256": "b1b7d59ba8f9db6cb6b81feab5b6058eabc1ab4500756cd919410b354524b241"
+    },
+    "app.py": {
+      "bytes": 13198,
+      "sha256": "04e4dcca4433c932b7c347a0f1f46349345f2215ee6d3e1cad494b13d1f5f4f5"
+    },
+    "data/prediction_template.csv": {
+      "bytes": 374,
+      "sha256": "a5bf819df7a2f578bf4272b6e2012d98ea7c5a4a31724557984ca2fa82d47f6c"
+    },
+    "data/processed/heart_clean.csv": {
+      "bytes": 20563,
+      "sha256": "1e510f904262deaf84abb1cfc53b17b67a2e023367963bdbd93e30990601456a"
+    },
+    "data/processed/split.csv": {
+      "bytes": 3166,
+      "sha256": "ee76eefe82ce2d2fce898e52f07e7e4625cf0c78459ae110fbcb9f1c5d280d38"
+    },
+    "data/raw/heart-disease.names": {
+      "bytes": 10060,
+      "sha256": "ec7ed5aa4ed8321097808f47b836301c2a0c36f3bb09c40b8b43b622363e6b61"
+    },
+    "data/raw/heart_disease_uci.zip": {
+      "bytes": 128894,
+      "sha256": "b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc"
+    },
+    "data/raw/processed.cleveland.data": {
+      "bytes": 18461,
+      "sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8"
+    },
+    "data/source_manifest.json": {
+      "bytes": 1023,
+      "sha256": "ed1ce6863455e6422f5be4aab3504e56f78ecef04525c43088fb1fead3083246"
+    },
+    "docs/DeepSeek接入说明.md": {
+      "bytes": 4172,
+      "sha256": "a4c276bc5da6595f373cbe7c3705420204730234fc0441acf76cfdaed67e5810"
+    },
+    "docs/学校大模型接入说明.md": {
+      "bytes": 5540,
+      "sha256": "a8e18ebfcdecec4ae359cc02de5e53b0b0033afb06e2f4a2449633b9c802984a"
+    },
+    "docs/数据来源说明.html": {
+      "bytes": 6356,
+      "sha256": "b6680b37523a446f2a1b73d9797f654ba57bc3f786002bdc919539f5d28a7524"
+    },
+    "docs/数据来源说明.md": {
+      "bytes": 4402,
+      "sha256": "ed7770833d69ef07e56090caac3c86ec8b48a9e3ad4d929a9816c75d59677265"
+    },
+    "docs/演示与答辩指南.md": {
+      "bytes": 4886,
+      "sha256": "50bac6edaefdf10928b9a554879b74c7fa6df5272cf8ec37246441bc8925af66"
+    },
+    "docs/课程要求对照.md": {
+      "bytes": 3109,
+      "sha256": "8c6a02839a6756597beb72136b7d9f0a70ea493acb74100d01813e51688ca09a"
+    },
+    "docs/项目报告.html": {
+      "bytes": 22092,
+      "sha256": "e4d64eedf4470d882929f07348f01ccc8fffe9a939b76918efd8a7bd5a7db881"
+    },
+    "docs/项目报告.md": {
+      "bytes": 18391,
+      "sha256": "0268b6213d2c95e05942f70fb769a98c85b20c131569fc2f6fe6a9970cf2d264"
+    },
+    "models/selected_model.joblib": {
+      "bytes": 1487659,
+      "sha256": "2e04ed96133b6b67bd43db68adc1b9eb0dde38468bcb09706bdd71e8f4af5e37"
+    },
+    "output/HeartScope_项目汇报.pptx": {
+      "bytes": 211379,
+      "sha256": "1884b4ea01b896d1695cb20ddd4b27213f535a22c2e507bac879b74d8deca567"
+    },
+    "README.md": {
+      "bytes": 4845,
+      "sha256": "1cf5785935662f5b66909d5581d693359abe592f66de3408da252fea59ddb36f"
+    },
+    "reports/association_tests.csv": {
+      "bytes": 358,
+      "sha256": "9e2fbe54993912797f3061bb4d354d939526f9840571ebb17c96c86caa9bde42"
+    },
+    "reports/feature_importance.csv": {
+      "bytes": 661,
+      "sha256": "3c02b1335eb1d78a91873726091a6ffe4b812ad7324599f63d8479a7c2a07d96"
+    },
+    "reports/figures/age_distribution.png": {
+      "bytes": 39844,
+      "sha256": "46c491fb28afb7a4bbb6c60900b9c4ac6d9b2ed3d0835f9ecd5b4dea7b1f7d8b"
+    },
+    "reports/figures/calibration.png": {
+      "bytes": 80066,
+      "sha256": "b6017611b5b7cdb4cab798e39d36fe788de17a3e53f805fe7274988fc6ea4634"
+    },
+    "reports/figures/chest_pain.png": {
+      "bytes": 43789,
+      "sha256": "ef07e27cdf17f8a916b418ceab2a71e29db522e3b312b46ff2d49679cbbd417f"
+    },
+    "reports/figures/confusion_matrix.png": {
+      "bytes": 32705,
+      "sha256": "bcd9c098fbe58e04489641b859fa0d887a3e910612260ce396c8ee85e6802209"
+    },
+    "reports/figures/cv_comparison.png": {
+      "bytes": 42263,
+      "sha256": "ac653e1624e82463775930b9c61b3a26052123aa6270b7da7ef61fb967c81073"
+    },
+    "reports/figures/importance.png": {
+      "bytes": 81430,
+      "sha256": "092e50adc3ae71965cf25895b2f29e353ce6511a93777d73c2c5ed08cf1b55d9"
+    },
+    "reports/figures/pr.png": {
+      "bytes": 78047,
+      "sha256": "a5a2e026d3723304113282c79039c90659a4485e34a3e2c2c5665f90020c909b"
+    },
+    "reports/figures/roc.png": {
+      "bytes": 88910,
+      "sha256": "b4983946df353402a38b27eb1d62b94584c5035dad05036e28fe906958e403bb"
+    },
+    "reports/presentation_data.json": {
+      "bytes": 27450,
+      "sha256": "216c07ae30f9a68ce87c0961d3514a6106fc87b90501ab523590fc96e103c3ab"
+    },
+    "reports/results.json": {
+      "bytes": 20275,
+      "sha256": "e1eaf692a137dbab8c59dc9109047d23776c3fd8beae9a791a583ef90110701f"
+    },
+    "reports/screenshots/ai_assistant.png": {
+      "bytes": 160161,
+      "sha256": "b6259f6b7c57822459d93711d9aceef7b5d0977f1ec8fd2703b037366033fd4e"
+    },
+    "reports/screenshots/batch_prediction.png": {
+      "bytes": 182460,
+      "sha256": "0d015006419c5360c7554453989b9c4f6396c74e12516ad825cdc19b033e2515"
+    },
+    "reports/screenshots/evaluation.png": {
+      "bytes": 176551,
+      "sha256": "30430b8b20f6f7b2ff5f9202f2fb404ec78161110311316af36c648a8ff87da0"
+    },
+    "reports/screenshots/exploration.png": {
+      "bytes": 160361,
+      "sha256": "8104d47883aa6122c2716b0c677dad86ca5f631a18370a5f43beef88462515ce"
+    },
+    "reports/screenshots/overview.png": {
+      "bytes": 150131,
+      "sha256": "9604513f237970201f5f4aae8adf717acef9a9243476b6270bf3b88f72c33733"
+    },
+    "reports/screenshots/prediction.png": {
+      "bytes": 168755,
+      "sha256": "46e5409d4301e1923549820f826cb748a3f96fcbefbeb361c65533c8362868e1"
+    },
+    "reports/screenshots/school-api.png": {
+      "bytes": 123398,
+      "sha256": "015504b0be341f8594dcb44885dbad2e6b630f3edb542d860f722df7470e5d9e"
+    },
+    "reports/test_predictions.csv": {
+      "bytes": 6414,
+      "sha256": "67231d7db4ef08809663c70f2e104e6a73010972904a050ce89641bb41fc4d3e"
+    },
+    "reports/validation.txt": {
+      "bytes": 2043,
+      "sha256": "dca5f1236ddd8c9ccb9e274b2da0823cb19cb9ae4fe63ead0a3f99a4a4bc87cc"
+    },
+    "requirements-lock.txt": {
+      "bytes": 950,
+      "sha256": "492ab54334b2d467c294e878bebed20b6106022c2266cace1531f3edcbd5c547"
+    },
+    "requirements.txt": {
+      "bytes": 160,
+      "sha256": "d7e1496805b59cee1534379e301672b9832e6b0e449145e1ee8456162453dc29"
+    },
+    "scripts/build_presentation.mjs": {
+      "bytes": 17298,
+      "sha256": "9952a838a92fb09d5405379781f147b2a5d6d893cd14f82cfc65d6f7891f332a"
+    },
+    "scripts/build_report.py": {
+      "bytes": 28517,
+      "sha256": "e72044b65caa22d7c02926bd5e9f35b9d9eafac9f6c362ad30942ba0e8833d5d"
+    },
+    "scripts/check_app.py": {
+      "bytes": 1204,
+      "sha256": "f73540601443d432fc5eef1883108c810183bef3bb1bcbbb17ec7bc24977baea"
+    },
+    "scripts/check_school_api.py": {
+      "bytes": 1789,
+      "sha256": "4882b0459bcbf3707f86afcb190fc3352a33805fe580c03c3bda6b04062c97ee"
+    },
+    "scripts/download_data.py": {
+      "bytes": 2191,
+      "sha256": "24f736abcf7ba2f094797791c22deab87ebda03eb62bcc0e338a37cdc82b6246"
+    },
+    "scripts/package_project.py": {
+      "bytes": 1955,
+      "sha256": "394958f364bc76a00cc45d95eb5e58c5f12b5939cae53da7b1bc02fd0d2a83bc"
+    },
+    "scripts/train.py": {
+      "bytes": 6949,
+      "sha256": "c4ef69b08e562182ccfa6718fdd5c661bb5698400cb8207bba04d018f1e9da88"
+    },
+    "setup.bat": {
+      "bytes": 534,
+      "sha256": "809a2cbd94da00600e1160555c765d32162e706bca9350440d02806fedd84c92"
+    },
+    "src/__init__.py": {
+      "bytes": 33,
+      "sha256": "a5c4f2f48e7f2e89b5838be4d14ff09e02a91c288886ab7d21c55a02b81f7615"
+    },
+    "src/ai.py": {
+      "bytes": 8234,
+      "sha256": "9b214a0fb7842f9a381c7eef2e5c2c78cb5c8fba6ff1a6f21af4ce6d2fe94cdb"
+    },
+    "src/ai_page.py": {
+      "bytes": 7057,
+      "sha256": "302a15ad99ada8b8ff617ef9c99c9d5d843d68e84e46d3f8390e5adf3bfdcecb"
+    },
+    "src/charts.py": {
+      "bytes": 8632,
+      "sha256": "36c65c9a4a402b4fcdbd885996deab6df5eb9d40364a0c9e6d3b57062f1a22a8"
+    },
+    "src/credentials.py": {
+      "bytes": 1558,
+      "sha256": "2172fcaa3e4e2557d4b67a96d0e7ac59be37f9d178e0baafbf93685b196f8bf3"
+    },
+    "src/data.py": {
+      "bytes": 4326,
+      "sha256": "6d02b7b4cda5369463df58708ee8b481e825d0cbe41de2cb16cc9d75b9b88f3a"
+    },
+    "start.bat": {
+      "bytes": 518,
+      "sha256": "9a77090a87b263a507979e63048c41df1926238ceef0b6f56b214422628a4a48"
+    },
+    "tests/test_ai.py": {
+      "bytes": 9156,
+      "sha256": "f86551d1a571aa2d15f64925ecaf5eff15f8caf8a45628d416da1f95f9a8a66a"
+    },
+    "tests/test_project.py": {
+      "bytes": 3718,
+      "sha256": "62a03792ff35733cc6f908d8c7ee703e70d8555ec781216cc989233544c1c65a"
+    },
+    "数据可视化技术课程项目作业内容和要求(1).pdf": {
+      "bytes": 247948,
+      "sha256": "5c781f70dd0a2f44e6cf07c72ca510a577a9d215af52101c8934ef16b9056785"
+    }
+  }
+}

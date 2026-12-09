@@ -1,0 +1,29 @@
+{
+  "dataset": "UCI Heart Disease / processed Cleveland subset",
+  "landing_page": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+  "doi": "https://doi.org/10.24432/C52P4X",
+  "download_url": "https://archive.ics.uci.edu/static/public/45/heart+disease.zip",
+  "accessed_at": "2026-11-16T19:54:53.042487+08:00",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "creators": [
+    "Andras Janosi",
+    "William Steinbrunn",
+    "Matthias Pfisterer",
+    "Robert Detrano"
+  ],
+  "selected_file": "processed.cleveland.data",
+  "files": {
+    "heart-disease.names": {
+      "bytes": 10060,
+      "sha256": "ec7ed5aa4ed8321097808f47b836301c2a0c36f3bb09c40b8b43b622363e6b61"
+    },
+    "heart_disease_uci.zip": {
+      "bytes": 128894,
+      "sha256": "b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc"
+    },
+    "processed.cleveland.data": {
+      "bytes": 18461,
+      "sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8"
+    }
+  }
+}

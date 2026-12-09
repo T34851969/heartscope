@@ -1,0 +1,23 @@
+............                                                             [100%]
+12 passed in 9.24s
+All five pages, threshold adjustment, prediction and empty-filter handling passed.
+
+Browser validation: real Streamlit rendering verified; batch CSV upload produced 5 predictions with a download button.
+HTML report: all 10 images loaded; no horizontal overflow at 1440 px.
+PPTX: 14 slides, 3 native editable charts with embedded workbooks, 3 native tables, 14 speaker notes.
+PPTX package, geometry, font policy, chart-data validation and reimport checks passed.
+All 14 final slide renders inspected; native Microsoft PowerPoint was not used for validation.
+
+2026-11-16 DeepSeek update:
+28 automated tests passed (16 API/context/UI/packaging checks + 12 project checks).
+All six Streamlit pages and existing prediction/threshold/filter flows passed.
+Provider requests were mocked; no real credential or paid external call was used.
+Actual DeepSeek account connectivity remains unverified until an API Key is configured.
+DeepSeek revision PPTX: 15 slides; package, geometry, editable chart validation and reimport passed. Revised slides inspected and full deck scanned.
+
+2026-11-25 School API update:
+47 automated tests passed, including three school endpoint/payload contracts, local credential encodings, error sanitization and school/public credential isolation.
+All six Streamlit pages and prediction/threshold/empty-filter interactions passed.
+Actual browser page inspected: school DeepSeek default, empty password field, locally configured key source label, school endpoint and campus network/VPN guidance.
+Live school request failed at DNS resolution for apiai.sztu.edu.cn; authentication, model authorization and actual answer quality remain unverified. User confirmed campus network/VPN is required and will connect later.
+School revision PPTX: 15 slides; package, geometry, font, chart data and reimport checks passed. Changed slides inspected at full size and whole deck scanned. Native PowerPoint was not used.
